@@ -1,0 +1,4 @@
+# News shown on the home page, newest first.
+# date: YYYY-MM-DD, text: Markdown (links allowed, e.g. [paper](/papers/...))
+- date: 2026-11-25
+  text: "I defended my PhD thesis, *Essays on Unemployment, Job Search and Recruitment Behavior*, at Aarhus University."
