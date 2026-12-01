@@ -33,9 +33,11 @@ params:
     author: Oskar Thorleifsson
     googleAnalyticsID: "G-7RTF159C1X"
     DateFormat: "January 2006"
-    defaultTheme: light
+    defaultTheme: clock   # dark between themeNightStart and themeDayStart (visitor local time)
+    themeDayStart: 7
+    themeNightStart: 19
     hideFooter: false
-    disableThemeToggle: true
+    disableThemeToggle: false
     ShowShareButtons: false
     ShowReadingTime: false
     disableSpecial1stPost: true

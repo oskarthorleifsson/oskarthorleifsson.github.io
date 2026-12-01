@@ -91,3 +91,16 @@ body:not(.dark) #sun {
 .logo-switches {
     flex-wrap: inherit;
 }
+
+.home-theme-toggle {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+}
+
+.home-theme-toggle button#theme-toggle {
+    display: flex;
+    align-items: center;
+    color: var(--primary);
+}

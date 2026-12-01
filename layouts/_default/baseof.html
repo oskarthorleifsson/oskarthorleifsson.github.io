@@ -17,8 +17,44 @@
 {{- print " dark" }}
 {{- end -}}
 " id="top">
+    {{- if eq site.Params.defaultTheme "clock" }}
+    <script>
+        (function () {
+            var DAY = {{ site.Params.themeDayStart | default 7 }}, NIGHT = {{ site.Params.themeNightStart | default 19 }};
+            // time of the next scheduled day/night switch, used to expire manual overrides
+            window.nextThemeSwitch = function () {
+                var d = new Date(), h = d.getHours();
+                if (h >= DAY && h < NIGHT) {
+                    d.setHours(NIGHT, 0, 0, 0);
+                } else {
+                    if (h >= NIGHT) d.setDate(d.getDate() + 1);
+                    d.setHours(DAY, 0, 0, 0);
+                }
+                return d.getTime();
+            };
+            var h = new Date().getHours();
+            var dark = h < DAY || h >= NIGHT;
+            try {
+                var pref = localStorage.getItem("pref-theme");
+                var until = Number(localStorage.getItem("pref-theme-until"));
+                if (pref && until > Date.now()) {
+                    dark = pref === "dark";
+                } else {
+                    localStorage.removeItem("pref-theme");
+                    localStorage.removeItem("pref-theme-until");
+                }
+            } catch (e) {}
+            if (dark) document.body.classList.add("dark");
+        })();
+    </script>
+    {{- end }}
     {{- if not .IsHome  }}
     {{- partialCached "header.html" . .Page -}}
+    {{- end }}
+    {{- if and .IsHome (not site.Params.disableThemeToggle) }}
+    <div class="home-theme-toggle">
+        {{- partial "theme-toggle.html" . }}
+    </div>
     {{- end }}
     <main class="main">
         {{- block "main" . }}{{ end }}
