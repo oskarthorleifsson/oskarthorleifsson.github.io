@@ -13,15 +13,15 @@ description: "Óskar Thorleifsson's mailing and office addresses."
 Óskar Thorleifsson \
 Department of Economics and Business Economics\
 Aarhus University\
-Fuglesangs Allé 4, Building 2632 \
-8210 Aarhus, Denmark
+Universitetsbyen 51, Building 1814 \
+8000 Aarhus C, Denmark
 
 ---
 
 #### Office address
 
-Office 217  
-Building 2632
+Office 435  
+Building 1814
 
 ---
 
